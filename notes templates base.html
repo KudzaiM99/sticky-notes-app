@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sticky Notes{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'notes/styles.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Sticky Notes</h1>
+    <nav>
+      <a href="{% url 'note_list' %}">All Notes</a> |
+      <a href="{% url 'note_create' %}">New Note</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>© 2025 Sticky Notes</footer>
+</body>
+</html>
+
+{% extends 'base.html' %}
+{% block title %}All Notes{% endblock %}
+{% block content %}
+<h2>Notes</h2>
+<ul>
+  {% for note in notes %}
+    <li>
+      <a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a>
+      <small> - {{ note.created_at }}</small>
+    </li>
+  {% empty %}
+    <li>No notes yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
+
+{% extends 'base.html' %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block content %}
+<h2>{{ note.title }}</h2>
+<p>{{ note.content }}</p>
+<p><small>Created at: {{ note.created_at }}</small></p>
+<a href="{% url 'note_update' note.pk %}">Edit</a> |
+<a href="{% url 'note_delete' note.pk %}">Delete</a> |
+<a href="{% url 'note_list' %}">Back</a>
+{% endblock %}
+
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Edit{% else %}Create{% endif %} Note{% endblock %}
+{% block content %}
+<h2>{% if form.instance.pk %}Edit{% else %}Create{% endif %} Note</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+<a href="{% url 'note_list' %}">Back</a>
+{% endblock %}
+
+{% extends 'base.html' %}
+{% block title %}Confirm delete{% endblock %}
+{% block content %}
+<h2>Delete note: {{ note.title }}</h2>
+<p>Are you sure?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+  <a href="{% url 'note_detail' note.pk %}">Cancel</a>
+</form>
+{% endblock %}
+

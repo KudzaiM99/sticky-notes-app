@@ -1,0 +1,30 @@
+sticky_notes_part_1/         
+├─ manage.py
+├─ requirements.txt
+├─ README.md
+├─ sticky_notes/              
+│  ├─ __init__.py
+│  ├─ settings.py
+│  ├─ urls.py
+│  ├─ wsgi.py
+│  └─ asgi.py
+└─ notes/                     
+   ├─ __init__.py
+   ├─ apps.py
+   ├─ admin.py
+   ├─ models.py
+   ├─ forms.py
+   ├─ views.py
+   ├─ urls.py
+   ├─ migrations/
+   │   └─ __init__.py
+   ├─ templates/
+   │   ├─ base.html
+   │   └─ notes/
+   │       ├─ note_list.html
+   │       ├─ note_detail.html
+   │       ├─ note_form.html
+   │       └─ note_confirm_delete.html
+   └─ static/
+       └─ notes/
+           └─ styles.css
